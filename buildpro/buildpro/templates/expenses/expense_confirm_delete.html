@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Delete Expense{% endblock %}
+{% block page_title %}Delete Expense{% endblock %}
+{% block content %}
+<div class="bp-card" style="max-width: 480px;">
+  <p>Delete this expense of ₹{{ expense.amount }}?</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a href="{% url "expenses:list" %}" class="btn btn-outline-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

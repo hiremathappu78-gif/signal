@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-center" style="min-height: 90vh;">
+  <div class="bp-card" style="width: 100%; max-width: 400px;">
+    <div class="text-center mb-4">
+      <i class="bi bi-building" style="font-size: 2.5rem; color: var(--bp-blue-light);"></i>
+      <h3 class="mt-2 mb-0">Build<span style="color: var(--bp-orange);">Pro</span></h3>
+      <p class="text-muted small">Construction Management System</p>
+    </div>
+    {% if form.errors %}
+      <div class="alert alert-danger">Invalid username or password.</div>
+    {% endif %}
+    <form method="post">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label class="form-label">Username</label>
+        {{ form.username }}
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        {{ form.password }}
+      </div>
+      <button type="submit" class="btn btn-bp-primary w-100">Sign In</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

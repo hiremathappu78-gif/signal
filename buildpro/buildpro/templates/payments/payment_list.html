@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Payments{% endblock %}
+{% block page_title %}Payments{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-end mb-3">
+  <a href="{% url "payments:create" %}" class="btn btn-bp-accent btn-sm"><i class="bi bi-plus-lg"></i> Record Payment</a>
+</div>
+<div class="bp-card">
+  <table class="table table-hover">
+    <thead><tr><th>Project</th><th>Customer</th><th>Type</th><th>Mode</th><th>Amount</th><th>Date</th></tr></thead>
+    <tbody>
+    {% for p in payments %}
+      <tr>
+        <td><a href="{% url "projects:detail" p.project.pk %}">{{ p.project.project_code }}</a></td>
+        <td><a href="{% url "customers:detail" p.customer.pk %}">{{ p.customer.name }}</a></td>
+        <td>{{ p.get_payment_type_display }}</td><td>{{ p.get_mode_display }}</td>
+        <td>₹{{ p.amount }}</td><td>{{ p.date }}</td>
+      </tr>
+    {% empty %}<tr><td colspan="6" class="text-center text-muted">No payments recorded.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

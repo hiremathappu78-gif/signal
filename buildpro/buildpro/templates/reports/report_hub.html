@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block page_title %}Reports{% endblock %}
+{% block content %}
+<div class="row g-3">
+  {% for key, config in reports.items %}
+  <div class="col-md-4">
+    <div class="bp-card h-100 d-flex flex-column">
+      <h6>{{ config.label }}</h6>
+      <p class="text-muted small flex-grow-1">View and export {{ config.label|lower }} data.</p>
+      <div class="d-flex gap-2">
+        <a href="{% url "reports:view" key %}" class="btn btn-sm btn-bp-primary">View</a>
+        <a href="{% url "reports:export_csv" key %}" class="btn btn-sm btn-outline-secondary">Export Excel/CSV</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

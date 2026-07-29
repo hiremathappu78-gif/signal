@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}{{ project.project_name }}{% endblock %}
+{% block page_title %}Project Detail{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-3">
+  <div>
+    <h5>{{ project.project_name }} <span class="badge badge-status-{{ project.status }}">{{ project.get_status_display }}</span></h5>
+    <p class="text-muted mb-0">{{ project.project_code }} &middot; {{ project.site_location }}</p>
+    <p class="text-muted">Customer: <a href="{% url 'customers:detail' project.customer.pk %}">{{ project.customer.name }}</a></p>
+  </div>
+  {% if user.is_admin or user.is_manager %}
+  <a href="{% url 'projects:edit' project.pk %}" class="btn btn-bp-primary btn-sm">Edit Project</a>
+  {% endif %}
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-3 col-sm-6"><div class="bp-card bp-stat-card blue"><div class="stat-label">Total Sq.ft</div><div class="stat-value">{{ project.total_sqft }}</div></div></div>
+  <div class="col-md-3 col-sm-6"><div class="bp-card bp-stat-card blue"><div class="stat-label">Rate / Sq.ft</div><div class="stat-value">₹{{ project.rate_per_sqft }}</div></div></div>
+  <div class="col-md-3 col-sm-6"><div class="bp-card bp-stat-card orange"><div class="stat-label">Total Cost</div><div class="stat-value">₹{{ project.total_cost }}</div></div></div>
+  <div class="col-md-3 col-sm-6"><div class="bp-card bp-stat-card orange"><div class="stat-label">With GST ({{ project.gst_percentage }}%)</div><div class="stat-value">₹{{ project.total_cost_with_gst }}</div></div></div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-6">
+    <div class="bp-card">
+      <h6>Profit Calculator</h6>
+      <table class="table table-sm mb-0">
+        <tr><td>Project Income</td><td class="text-end">₹{{ project.total_cost }}</td></tr>
+        <tr><td>Material Cost</td><td class="text-end text-danger">- ₹{{ project.material_cost }}</td></tr>
+        <tr><td>Labour Cost</td><td class="text-end text-danger">- ₹{{ project.labour_cost }}</td></tr>
+        <tr><td>Other Expenses</td><td class="text-end text-danger">- ₹{{ project.other_expenses }}</td></tr>
+        <tr class="fw-bold border-top"><td>Net Profit</td><td class="text-end">₹{{ project.net_profit }}</td></tr>
+        <tr><td>Profit %</td><td class="text-end">{{ project.profit_percentage }}%</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="bp-card">
+      <h6>Payments</h6>
+      <table class="table table-sm mb-0">
+        <tr><td>Total Received</td><td class="text-end">₹{{ project.total_received }}</td></tr>
+        <tr><td>Pending Amount</td><td class="text-end text-danger">₹{{ project.pending_amount }}</td></tr>
+      </table>
+      <a href="{% url 'payments:create' %}" class="btn btn-sm btn-bp-accent mt-2">Record Payment</a>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="bp-card">
+      <h6>Recent Material Purchases</h6>
+      <table class="table table-sm">
+        <thead><tr><th>Material</th><th>Qty</th><th>Amount</th></tr></thead>
+        <tbody>
+        {% for m in project.material_purchases.all|slice:":8" %}
+          <tr><td>{{ m.material }}</td><td>{{ m.quantity }} {{ m.material.unit }}</td><td>₹{{ m.total_amount }}</td></tr>
+        {% empty %}<tr><td colspan="3" class="text-muted text-center">No purchases yet</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="bp-card">
+      <h6>Recent Expenses</h6>
+      <table class="table table-sm">
+        <thead><tr><th>Date</th><th>Category</th><th>Amount</th></tr></thead>
+        <tbody>
+        {% for e in project.expenses.all|slice:":8" %}
+          <tr><td>{{ e.date }}</td><td>{{ e.get_category_display }}</td><td>₹{{ e.amount }}</td></tr>
+        {% empty %}<tr><td colspan="3" class="text-muted text-center">No expenses yet</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

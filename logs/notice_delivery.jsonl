@@ -1,0 +1,2 @@
+{"timestamp": "2026-07-11T05:40:53.882859Z", "channel": "sms", "recipient": "Not available", "plate": "PA-4OMG505", "fine_amount": 4000, "status": "queued_demo", "detail": "SMS queued in demo mode"}
+{"timestamp": "2026-07-11T05:40:56.395247Z", "channel": "email", "recipient": "traffic-demo@local", "plate": "PA-4OMG505", "fine_amount": 4000, "status": "queued_demo", "detail": "SMTP not configured; saved as demo queue"}

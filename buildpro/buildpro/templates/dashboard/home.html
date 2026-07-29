@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+
+<div class="row g-3 mb-3">
+  <div class="col-md-3 col-sm-6">
+    <div class="bp-card bp-stat-card blue"><div class="stat-label">Total Projects</div><div class="stat-value">{{ total_projects }}</div></div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="bp-card bp-stat-card green"><div class="stat-label">Active Projects</div><div class="stat-value">{{ active_projects }}</div></div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="bp-card bp-stat-card"><div class="stat-label">Completed Projects</div><div class="stat-value">{{ completed_projects }}</div></div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="bp-card bp-stat-card red"><div class="stat-label">Today's Expenses</div><div class="stat-value">₹{{ todays_expenses }}</div></div>
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-3 col-sm-6">
+    <div class="bp-card bp-stat-card orange"><div class="stat-label">Total Material Cost</div><div class="stat-value">₹{{ total_material_cost }}</div></div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="bp-card bp-stat-card orange"><div class="stat-label">Labour Cost</div><div class="stat-value">₹{{ labour_cost }}</div></div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="bp-card bp-stat-card blue"><div class="stat-label">Customer Payments</div><div class="stat-value">₹{{ customer_payments }}</div></div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="bp-card bp-stat-card red"><div class="stat-label">Outstanding Balance</div><div class="stat-value">₹{{ outstanding_balance }}</div></div>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-6">
+    <div class="bp-card bp-stat-card green"><div class="stat-label">Expected Profit</div><div class="stat-value">₹{{ expected_profit }}</div></div>
+  </div>
+  <div class="col-md-6">
+    <div class="bp-card bp-stat-card green"><div class="stat-label">Actual Profit</div><div class="stat-value">₹{{ actual_profit }}</div></div>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-lg-6">
+    <div class="bp-card">
+      <h6 class="mb-3">Monthly Revenue</h6>
+      <canvas id="revenueChart" height="180"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="bp-card">
+      <h6 class="mb-3">Monthly Expenses</h6>
+      <canvas id="expenseChart" height="180"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-lg-6">
+    <div class="bp-card">
+      <h6 class="mb-3">Monthly Profit</h6>
+      <canvas id="profitChart" height="180"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="bp-card">
+      <h6 class="mb-3">Recent Projects</h6>
+      <table class="table table-sm">
+        <thead><tr><th>Code</th><th>Project</th><th>Status</th><th>Total Cost</th></tr></thead>
+        <tbody>
+        {% for p in recent_projects %}
+          <tr>
+            <td><a href="{% url 'projects:detail' p.pk %}">{{ p.project_code }}</a></td>
+            <td>{{ p.project_name }}</td>
+            <td><span class="badge badge-status-{{ p.status }}">{{ p.get_status_display }}</span></td>
+            <td>₹{{ p.total_cost }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4" class="text-muted text-center">No projects yet</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+const months = {{ chart_months|safe }};
+const revenueData = {{ chart_revenue|safe }};
+const expenseData = {{ chart_expense|safe }};
+const profitData = {{ chart_profit|safe }};
+
+new Chart(document.getElementById('revenueChart'), {
+  type: 'bar',
+  data: { labels: months, datasets: [{ label: 'Revenue', data: revenueData, backgroundColor: '#2563eb' }] },
+  options: { plugins: { legend: { display: false } } }
+});
+new Chart(document.getElementById('expenseChart'), {
+  type: 'bar',
+  data: { labels: months, datasets: [{ label: 'Expenses', data: expenseData, backgroundColor: '#f97316' }] },
+  options: { plugins: { legend: { display: false } } }
+});
+new Chart(document.getElementById('profitChart'), {
+  type: 'line',
+  data: { labels: months, datasets: [{ label: 'Profit', data: profitData, borderColor: '#16a34a', tension: 0.3, fill: false }] },
+  options: { plugins: { legend: { display: false } } }
+});
+</script>
+{% endblock %}

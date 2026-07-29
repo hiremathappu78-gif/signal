@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ customer.name }}{% endblock %}
+{% block page_title %}Customer Detail{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="bp-card">
+      <h5>{{ customer.name }}</h5>
+      <p class="text-muted mb-1">{{ customer.customer_code }}</p>
+      <hr>
+      <p><i class="bi bi-telephone me-2"></i>{{ customer.mobile }}</p>
+      <p><i class="bi bi-envelope me-2"></i>{{ customer.email|default:"—" }}</p>
+      <p><i class="bi bi-geo-alt me-2"></i>{{ customer.address|default:"—" }}</p>
+      <p><i class="bi bi-card-text me-2"></i>{{ customer.id_proof_number|default:"—" }}</p>
+      <p><i class="bi bi-house me-2"></i>{{ customer.site_address|default:"—" }}</p>
+      {% if user.is_admin or user.is_manager %}
+      <a href="{% url 'customers:edit' customer.pk %}" class="btn btn-sm btn-bp-primary">Edit</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="bp-card mb-3">
+      <h6>Financial Summary</h6>
+      <div class="row text-center">
+        <div class="col-4"><div class="stat-label">Project Value</div><div class="stat-value">₹{{ customer.total_project_value }}</div></div>
+        <div class="col-4"><div class="stat-label">Paid</div><div class="stat-value">₹{{ customer.total_paid }}</div></div>
+        <div class="col-4"><div class="stat-label">Balance</div><div class="stat-value">₹{{ customer.balance_due }}</div></div>
+      </div>
+    </div>
+    <div class="bp-card">
+      <h6>Projects</h6>
+      <table class="table table-sm">
+        <thead><tr><th>Code</th><th>Name</th><th>Status</th><th>Total Cost</th></tr></thead>
+        <tbody>
+        {% for p in customer.projects.all %}
+          <tr>
+            <td><a href="{% url 'projects:detail' p.pk %}">{{ p.project_code }}</a></td>
+            <td>{{ p.project_name }}</td>
+            <td><span class="badge badge-status-{{ p.status }}">{{ p.get_status_display }}</span></td>
+            <td>₹{{ p.total_cost }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4" class="text-muted text-center">No projects yet</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Material Purchases{% endblock %}
+{% block page_title %}Materials{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3 flex-wrap gap-2">
+  <div class="btn-group btn-group-sm">
+    <a href="{% url "materials:purchase_list" %}" class="btn btn-bp-primary">Purchases</a>
+    <a href="{% url "materials:stock_list" %}" class="btn btn-outline-secondary">Stock</a>
+    <a href="{% url "materials:supplier_list" %}" class="btn btn-outline-secondary">Suppliers</a>
+  </div>
+  <a href="{% url "materials:purchase_create" %}" class="btn btn-bp-accent btn-sm"><i class="bi bi-plus-lg"></i> Record Purchase</a>
+</div>
+<div class="bp-card">
+  <table class="table table-hover">
+    <thead><tr><th>Project</th><th>Material</th><th>Supplier</th><th>Qty</th><th>Unit Price</th><th>Total</th><th>Date</th></tr></thead>
+    <tbody>
+    {% for p in purchases %}
+      <tr>
+        <td><a href="{% url "projects:detail" p.project.pk %}">{{ p.project.project_code }}</a></td>
+        <td>{{ p.material }}</td>
+        <td>{{ p.supplier.name|default:"—" }}</td>
+        <td>{{ p.quantity }} {{ p.material.unit }}</td>
+        <td>₹{{ p.unit_price }}</td>
+        <td>₹{{ p.total_amount }}</td>
+        <td>{{ p.purchase_date }}</td>
+      </tr>
+    {% empty %}<tr><td colspan="7" class="text-center text-muted">No purchases recorded.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Customers{% endblock %}
+{% block page_title %}Customers{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <form class="d-flex" method="get" style="max-width: 320px;">
+    <input type="text" name="q" value="{{ query }}" class="form-control form-control-sm me-2" placeholder="Search customers...">
+    <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-search"></i></button>
+  </form>
+  {% if user.is_admin or user.is_manager %}
+  <a href="{% url 'customers:create' %}" class="btn btn-bp-primary btn-sm"><i class="bi bi-plus-lg"></i> Add Customer</a>
+  {% endif %}
+</div>
+<div class="bp-card">
+  <div class="table-responsive">
+  <table class="table table-hover align-middle">
+    <thead><tr><th>Code</th><th>Name</th><th>Mobile</th><th>Email</th><th>Balance Due</th><th></th></tr></thead>
+    <tbody>
+    {% for c in customers %}
+      <tr>
+        <td>{{ c.customer_code }}</td>
+        <td><a href="{% url 'customers:detail' c.pk %}">{{ c.name }}</a></td>
+        <td>{{ c.mobile }}</td>
+        <td>{{ c.email }}</td>
+        <td>₹{{ c.balance_due }}</td>
+        <td class="text-end">
+          <a href="{% url 'customers:detail' c.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-eye"></i></a>
+          {% if user.is_admin or user.is_manager %}
+          <a href="{% url 'customers:edit' c.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <a href="{% url 'customers:delete' c.pk %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+          {% endif %}
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="6" class="text-center text-muted">No customers found.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% endblock %}

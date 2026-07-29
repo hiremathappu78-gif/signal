@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Material Stock{% endblock %}
+{% block page_title %}Materials{% endblock %}
+{% block content %}
+<div class="btn-group btn-group-sm mb-3">
+  <a href="{% url "materials:purchase_list" %}" class="btn btn-outline-secondary">Purchases</a>
+  <a href="{% url "materials:stock_list" %}" class="btn btn-bp-primary">Stock</a>
+  <a href="{% url "materials:supplier_list" %}" class="btn btn-outline-secondary">Suppliers</a>
+</div>
+<div class="bp-card">
+  <table class="table table-hover">
+    <thead><tr><th>Material</th><th>Unit</th><th>Current Stock</th><th>Low Stock Threshold</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for m in materials %}
+      <tr>
+        <td>{{ m }}</td><td>{{ m.unit }}</td><td>{{ m.current_stock }}</td><td>{{ m.low_stock_threshold }}</td>
+        <td>{% if m.is_low_stock %}<span class="badge bg-danger">Low Stock</span>{% else %}<span class="badge bg-success">OK</span>{% endif %}</td>
+      </tr>
+    {% empty %}<tr><td colspan="5" class="text-center text-muted">No materials configured. Add via Django Admin.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

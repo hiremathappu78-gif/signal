@@ -1,0 +1,11 @@
+opencv-python>=4.9.0
+numpy>=1.26.0
+
+# Optional - only required when AI_BACKEND="sagemaker" or ANALYTICS_BACKEND="dynamodb"
+boto3>=1.34.0
+
+# Optional - only required when AI_BACKEND="vertex_ai"
+# google-cloud-aiplatform>=1.38.0
+
+# Optional - only required when ANALYTICS_BACKEND="firestore"
+# firebase-admin>=6.4.0

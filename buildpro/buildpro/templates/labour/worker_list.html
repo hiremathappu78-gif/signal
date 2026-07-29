@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Workers{% endblock %}
+{% block page_title %}Labour{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+  <div class="btn-group btn-group-sm">
+    <a href="{% url "labour:worker_list" %}" class="btn btn-bp-primary">Workers</a>
+    <a href="{% url "labour:attendance_list" %}" class="btn btn-outline-secondary">Attendance</a>
+  </div>
+  <a href="{% url "labour:worker_create" %}" class="btn btn-bp-accent btn-sm"><i class="bi bi-plus-lg"></i> Add Worker</a>
+</div>
+<div class="bp-card">
+  <table class="table table-hover">
+    <thead><tr><th>Name</th><th>Mobile</th><th>Work Type</th><th>Daily Wage</th><th>Project</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    {% for w in workers %}
+      <tr>
+        <td>{{ w.name }}</td><td>{{ w.mobile }}</td><td>{{ w.get_work_type_display }}</td>
+        <td>₹{{ w.daily_wage }}</td><td>{{ w.project.project_code|default:"—" }}</td>
+        <td>{% if w.is_active %}<span class="badge bg-success">Active</span>{% else %}<span class="badge bg-secondary">Inactive</span>{% endif %}</td>
+        <td><a href="{% url "labour:worker_edit" w.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a></td>
+      </tr>
+    {% empty %}<tr><td colspan="7" class="text-center text-muted">No workers yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
